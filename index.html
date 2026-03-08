@@ -1,21 +1,471 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-<title>My First Website</title>
-</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>apology · glowing memories</title>
+  <!-- fonts & icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(145deg, #f9c9d6, #fbd9d0, #d8b5d6, #b8d3e9);
+      background-size: 400% 400%;
+      animation: breath 18s ease infinite;
+      position: relative;
+      padding: 1rem;
+    }
+
+    @keyframes breath {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* floating background hearts (dynamic) */
+    .bg-heart {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 2rem;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      animation: float 14s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0vh) rotate(0deg); opacity: 0.2; }
+      50% { transform: translateY(-6vh) rotate(8deg); opacity: 0.5; }
+      100% { transform: translateY(0vh) rotate(0deg); opacity: 0.2; }
+    }
+
+    /* main glass card */
+    .apology-card {
+      position: relative;
+      z-index: 10;
+      max-width: 820px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 48px 48px 40px 40px;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.15), 0 0 0 2px rgba(255, 220, 240, 0.6);
+      padding: 2.4rem 2rem 2.8rem;
+      transition: box-shadow 0.3s;
+      border: 1px solid rgba(255, 245, 245, 0.6);
+    }
+
+    .apology-card:hover {
+      box-shadow: 0 40px 60px rgba(180, 100, 140, 0.25);
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.8rem;
+      font-weight: 600;
+      text-align: center;
+      color: #663a5e;
+      margin-bottom: 0.25rem;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 10px rgba(255, 230, 240, 0.9);
+      word-break: break-word;
+      line-height: 1.2;
+    }
+
+    .sub {
+      text-align: center;
+      font-weight: 500;
+      color: #5b3c5a;
+      margin-bottom: 2rem;
+      font-size: 1.2rem;
+      background: rgba(255, 255, 255, 0.3);
+      display: inline-block;
+      padding: 0.3rem 2rem;
+      border-radius: 60px;
+      margin-left: auto;
+      margin-right: auto;
+      width: fit-content;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 220, 220, 0.6);
+    }
+
+    /* letter area */
+    .letter-box {
+      margin-bottom: 2.4rem;
+    }
+
+    .letter-label {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #4a2f47;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .letter-label i {
+      color: #d65f8a;
+      font-size: 1.4rem;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 1.3rem 1.5rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      box-shadow: inset 0 2px 8px rgba(180, 120, 140, 0.1), 0 8px 18px rgba(150, 80, 110, 0.1);
+      font-family: 'Quicksand', sans-serif;
+      resize: vertical;
+      line-height: 1.6;
+      color: #2d1e2b;
+      transition: 0.2s;
+      border: 2px solid transparent;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #ffb6d1;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 6px rgba(255, 200, 220, 0.3);
+    }
+
+    textarea::placeholder {
+      color: #a67189;
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    /* interactive points — hearts grid */
+    .memory-section {
+      margin: 2rem 0 1.8rem;
+    }
+
+    .memory-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #622b51;
+      margin-bottom: 1.2rem;
+    }
+
+    .memory-title i {
+      font-size: 2rem;
+      color: #ff87a5;
+      filter: drop-shadow(0 4px 6px #fca6c5);
+    }
+
+    .heart-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.8rem 0 1rem;
+    }
+
+    .heart-point {
+      background: rgba(255, 230, 240, 0.7);
+      backdrop-filter: blur(4px);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      color: #cc3f6b;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 8px 18px rgba(200, 100, 140, 0.2);
+      transform: scale(1);
+    }
+
+    .heart-point i {
+      transition: 0.2s;
+    }
+
+    .heart-point:hover {
+      background: #ffe4ed;
+      transform: scale(1.15) rotate(4deg);
+      color: #b22d5a;
+      border-color: #ffcfdf;
+      box-shadow: 0 12px 24px rgba(210, 90, 140, 0.4);
+    }
+
+    .heart-point.active {
+      background: #ffb0c5;
+      color: #511e38;
+      border-color: white;
+      box-shadow: 0 0 0 6px rgba(255, 170, 200, 0.6);
+    }
+
+    /* photo display */
+    .photo-frame {
+      background: rgba(255, 245, 245, 0.6);
+      backdrop-filter: blur(6px);
+      border-radius: 50px;
+      padding: 1.5rem 1.5rem 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      margin-top: 1.5rem;
+      text-align: center;
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .photo-frame p {
+      font-weight: 600;
+      color: #4a2f41;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+
+    .photo-frame p i {
+      color: #c95f89;
+      margin: 0 6px;
+    }
+
+    .image-container {
+      max-width: 280px;
+      margin: 0 auto;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px rgba(110, 60, 80, 0.25);
+      border: 4px solid white;
+      transition: 0.3s;
+    }
+
+    #memory-photo {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.4s ease, filter 0.4s;
+      filter: brightness(1.02) contrast(1.02);
+    }
+
+    .image-container:hover #memory-photo {
+      transform: scale(1.03);
+    }
+
+    .photo-caption {
+      margin-top: 0.8rem;
+      font-style: italic;
+      font-size: 1rem;
+      color: #53384b;
+      background: rgba(255, 255, 255, 0.5);
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      display: inline-block;
+    }
+
+    /* small dynamic footer */
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      color: #7d5d74;
+      font-weight: 500;
+    }
+
+    .footer-note i {
+      color: #c0426b;
+      animation: tinybeat 1.6s infinite;
+    }
+
+    @keyframes tinybeat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    /* responsiveness */
+    @media (max-width: 520px) {
+      .apology-card { padding: 1.5rem; }
+      h1 { font-size: 3rem; }
+      .heart-point { width: 52px; height: 52px; font-size: 1.8rem; }
+    }
+  </style>
+</head>
 <body>
 
-<h1>Hello World</h1>
-<p>This is my first website.</p>
+  <!-- floating dreamy hearts (dynamic bg) -->
+  <i class="fas fa-heart bg-heart" style="top: 12%; left: 6%; font-size: 2.8rem; animation-delay: 0s;"></i>
+  <i class="fas fa-heart bg-heart" style="top: 70%; left: 88%; font-size: 4rem; animation-delay: 1.5s; opacity: 0.15;"></i>
+  <i class="fas fa-heart bg-heart" style="top: 82%; left: 15%; font-size: 2.2rem; animation-delay: 3s;"></i>
+  <i class="fas fa-heart bg-heart" style="top: 25%; left: 80%; font-size: 3rem; animation-delay: 0.7s; opacity: 0.2;"></i>
+  <i class="fas fa-heart bg-heart" style="top: 45%; left: 22%; font-size: 2.5rem; animation-delay: 2.2s;"></i>
 
-<input id="name" placeholder="Enter your name">
-<button onclick="addName()">Submit</button>
+  <main class="apology-card">
+    <h1>for your heart</h1>
+    <div class="sub">🌸 i'm deeply sorry 🌸</div>
 
-<ul id="list"></ul>
+    <!-- letter area (write apology) -->
+    <div class="letter-box">
+      <div class="letter-label">
+        <i class="fa-regular fa-pen-to-square"></i> <span>your apology letter —</span>
+      </div>
+      <textarea id="apologyLetter" placeholder="Write your most heartfelt apology here... every word matters." rows="4"></textarea>
+    </div>
 
-<script src="script.js"></script>
+    <!-- interactive memory points -->
+    <div class="memory-section">
+      <div class="memory-title">
+        <i class="fa-solid fa-star"></i> 
+        <span>click each glow — her photo appears</span>
+        <i class="fa-solid fa-star"></i>
+      </div>
 
+      <!-- heart buttons will be injected via js -->
+      <div class="heart-grid" id="heartGrid"></div>
+    </div>
+
+    <!-- photo display area (dynamic) -->
+    <div class="photo-frame" id="photoFrame">
+      <p><i class="fa-regular fa-images"></i> a glimpse of her <i class="fa-regular fa-images"></i></p>
+      <div class="image-container">
+        <img id="memory-photo" src="" alt="her beautiful photo">
+      </div>
+      <div class="photo-caption" id="photoCaption">✨ memory · click a heart ✨</div>
+    </div>
+
+    <div class="footer-note">
+      <i class="fa-solid fa-heart"></i> with all my remorse <i class="fa-solid fa-heart"></i>
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      // ---- her photos (all beautiful, all her) ----
+      const herPhotos = [
+        {
+          url: 'https://randomuser.me/api/portraits/women/68.jpg',
+          caption: 'her gentle smile'
+        },
+        {
+          url: 'https://randomuser.me/api/portraits/women/44.jpg',
+          caption: 'sunlit laugh'
+        },
+        {
+          url: 'https://randomuser.me/api/portraits/women/35.jpg',
+          caption: 'eyes that forgive'
+        },
+        {
+          url: 'https://randomuser.me/api/portraits/women/40.jpg',
+          caption: 'thoughtful moment'
+        },
+        {
+          url: 'https://randomuser.me/api/portraits/women/29.jpg',
+          caption: 'warmth i miss'
+        }
+      ];
+
+      const heartGrid = document.getElementById('heartGrid');
+      const memoryPhoto = document.getElementById('memory-photo');
+      const photoCaption = document.getElementById('photoCaption');
+
+      // track active button
+      let activeIndex = 0;  // will set first active after creation
+
+      // create heart points from photo array
+      herPhotos.forEach((photo, index) => {
+        const heartBtn = document.createElement('div');
+        heartBtn.className = 'heart-point' + (index === 0 ? ' active' : '');
+        heartBtn.setAttribute('data-index', index);
+        heartBtn.setAttribute('role', 'button');
+        heartBtn.setAttribute('tabindex', '0');
+        heartBtn.innerHTML = '<i class="fa-solid fa-heart"></i>'; // filled heart for all
+
+        // click event
+        heartBtn.addEventListener('click', function(e) {
+          const idx = parseInt(this.getAttribute('data-index'), 10);
+          setActivePhoto(idx);
+          // update active class
+          document.querySelectorAll('.heart-point').forEach(btn => btn.classList.remove('active'));
+          this.classList.add('active');
+        });
+
+        // also allow Enter key for accessibility
+        heartBtn.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            this.click();
+          }
+        });
+
+        heartGrid.appendChild(heartBtn);
+      });
+
+      // set first photo as default (index 0)
+      function setActivePhoto(index) {
+        if (index >= 0 && index < herPhotos.length) {
+          memoryPhoto.src = herPhotos[index].url;
+          photoCaption.textContent = '💗 ' + herPhotos[index].caption + ' 💗';
+          // optional fade effect
+          memoryPhoto.style.animation = 'none';
+          memoryPhoto.offsetHeight; // reflow
+          memoryPhoto.style.animation = 'fadeIn 0.5s';
+        }
+      }
+
+      // add fade keyframe dynamically (if not present)
+      const styleSheet = document.createElement("style");
+      styleSheet.innerHTML = `
+        @keyframes fadeIn {
+          0% { opacity: 0.3; transform: scale(0.95); }
+          100% { opacity: 1; transform: scale(1); }
+        }
+      `;
+      document.head.appendChild(styleSheet);
+
+      // init with first photo
+      setActivePhoto(0);
+
+      // optional: preload other photos for smoothness (not necessary)
+      herPhotos.forEach(p => {
+        const img = new Image();
+        img.src = p.url;
+      });
+
+      // also you can write apology directly — the textarea is ready.
+      // add a little dynamic message when someone types?
+      const textarea = document.getElementById('apologyLetter');
+      textarea.addEventListener('input', function() {
+        // just for fun: subtle background animation trigger (no real need)
+        // but we can make the card shadow pulse slightly
+        document.querySelector('.apology-card').style.transition = 'box-shadow 0.2s';
+        // tiny interactive spark – optional
+      });
+
+      // if you want to set a placeholder apology (but user can overwrite)
+      textarea.value = "My love, I can't stop thinking about the hurt I caused... I am truly sorry for every tear. You mean the world to me, and I want to make things right. Please let me heal this with you.";
+    })();
+  </script>
+
+  <!-- extra micro-interaction: change caption on photo error (fallback) -->
+  <script>
+    (function fallback() {
+      const photoEl = document.getElementById('memory-photo');
+      photoEl.addEventListener('error', function() {
+        document.getElementById('photoCaption').textContent = '🌈 her memory glows (photo unseen) 🌈';
+        this.src = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'45\' fill=\'%23ffd9e6\'/%3E%3Cpath d=\'M30 35 L45 35 L37 50 L45 65 L30 65 L22 50 L30 35\' fill=\'%23d65f8a\'/%3E%3Ccircle cx=\'65\' cy=\'45\' r=\'8\' fill=\'%23d65f8a\'/%3E%3C/svg%3E'; // simple heart vector
+      }, { once: false });
+    })();
+  </script>
 </body>
 </html>
